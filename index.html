@@ -84,19 +84,13 @@
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 14px;
     }
-    .card {
+    .card, .player-box {
       background: var(--surface);
       border: 2px solid var(--border);
       border-radius: 16px;
       padding: 16px;
     }
-    .player-box {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 22px;
-    }
+    .player-box { margin-bottom: 22px; }
     video {
       width: 100%;
       max-height: 70vh;
@@ -108,6 +102,13 @@
       flex-wrap: wrap;
       gap: 8px;
       margin-top: 12px;
+    }
+    .status-msg {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.92em;
     }
   </style>
 </head>
@@ -140,36 +141,51 @@
       {
         id: "arruda",
         nome: "Arruda",
-        video: "./vídeos/Arruda.mp4",
-        fallbackVideo: "./videos/video_1.mp4",
+        candidates: [
+          "./videos/arruda.mp4",
+          "./vídeos/Arruda.mp4",
+          "./videos/video_1.mp4"
+        ],
         descricao: "Oi, eu sou a Arruda. Sinta minhas folhinhas: elas são pequenininhas, cheias de recortes e parecem pequenas mãos abertas, meio acinzentadas."
       },
       {
         id: "cebolinha",
         nome: "Cebolinha",
-        video: "./vídeos/cebolinha.mp4",
-        fallbackVideo: "./videos/video_2.mp4",
+        candidates: [
+          "./videos/cebolinha.mp4",
+          "./vídeos/cebolinha.mp4",
+          "./videos/video_2.mp4"
+        ],
         descricao: "Olá, eu sou a cebolinha. Pelo tato é fácil me achar: cresço em fios compridos, fininhos e ocos por dentro, como um canudinho macio."
       },
       {
         id: "coentro",
         nome: "Coentro",
-        video: "./vídeos/coentro.mp4",
-        fallbackVideo: "./videos/video_3.mp4",
+        candidates: [
+          "./videos/coentro.mp4",
+          "./vídeos/coentro.mp4",
+          "./videos/video_3.mp4"
+        ],
         descricao: "Oi, eu sou o Coentro. Minhas folhas são bem fininhas, recortadas e super delicadas, parecendo rendinhas."
       },
       {
         id: "manjericao",
         nome: "Manjericão",
-        video: "./vídeos/mangericão.mp4",
-        fallbackVideo: "./videos/video_4.mp4",
+        candidates: [
+          "./videos/manjericao.mp4",
+          "./vídeos/mangericão.mp4",
+          "./videos/video_4.mp4"
+        ],
         descricao: "Oi, eu sou o manjericão. Se você passar a mão em mim, vai sentir minhas folhas lisas, macias e bem cheirosas."
       },
       {
         id: "menta",
         nome: "Menta",
-        video: "./vídeos/menta.mp4",
-        fallbackVideo: "./videos/video_5.mp4",
+        candidates: [
+          "./videos/menta.mp4",
+          "./vídeos/menta.mp4",
+          "./videos/video_5.mp4"
+        ],
         descricao: "Oi, eu sou a menta. Sou prima da hortelã, mas tenho o caule mais escurinho e as folhas bem mais fortes e refrescantes."
       }
     ];
@@ -188,21 +204,50 @@
       falar("Link copiado para a tag NFC.");
     }
 
+    function configurarPlayer(planta) {
+      const video = document.getElementById("plantaVideo");
+      const status = document.getElementById("videoStatus");
+      let idx = 0;
+
+      const tentarProximo = () => {
+        if (idx >= planta.candidates.length) {
+          status.textContent = "Não foi possível carregar o vídeo. Confira se o arquivo existe no repositório e se o GitHub Pages está ativo.";
+          return;
+        }
+        const caminho = planta.candidates[idx++];
+        status.textContent = `A carregar vídeo: ${caminho}`;
+        video.src = encodeURI(caminho);
+        video.load();
+      };
+
+      video.addEventListener("error", tentarProximo);
+      video.addEventListener("loadedmetadata", () => {
+        status.textContent = `Vídeo pronto: ${decodeURIComponent(new URL(video.currentSrc).pathname)}`;
+      });
+
+      tentarProximo();
+    }
+
     function render() {
       const params = new URLSearchParams(window.location.search);
       const selecionada = PLANTAS.find(p => p.id === params.get("planta")) || PLANTAS[0];
       const urlNFC = `${window.location.origin}${window.location.pathname}?planta=${selecionada.id}`;
 
-      document.getElementById("featured").innerHTML = `
+      const featured = document.getElementById("featured");
+      featured.innerHTML = `
         <h2 style="margin-top:0;">${selecionada.nome}</h2>
-        <video controls playsinline preload="metadata" src="${encodeURI(selecionada.video)}" onerror="if(this.src!==this.dataset.fb){this.src=this.dataset.fb}" data-fb="${selecionada.fallbackVideo}"></video>
+        <video id="plantaVideo" controls playsinline preload="metadata"></video>
+        <div id="videoStatus" class="status-msg" role="status">A preparar reprodutor...</div>
         <p>${selecionada.descricao}</p>
         <p style="font-size:0.9em;word-break:break-all;"><strong>Link NFC:</strong> ${urlNFC}</p>
         <div class="actions">
-          <button type="button" onclick="falar(${JSON.stringify(selecionada.nome + '. ' + selecionada.descricao)})">Ouvir descrição</button>
-          <button type="button" class="secondary" onclick="copiarLink('${selecionada.id}')">Copiar Link NFC</button>
+          <button type="button" id="btnOuvir">Ouvir descrição</button>
+          <button type="button" class="secondary" id="btnCopiar">Copiar Link NFC</button>
         </div>
       `;
+
+      document.getElementById("btnOuvir").onclick = () => falar(`${selecionada.nome}. ${selecionada.descricao}`);
+      document.getElementById("btnCopiar").onclick = () => copiarLink(selecionada.id);
 
       document.getElementById("catalog").innerHTML = PLANTAS.map(p => `
         <article class="card">
@@ -213,6 +258,8 @@
           </div>
         </article>
       `).join("");
+
+      configurarPlayer(selecionada);
     }
 
     let scale = 1;
@@ -225,4 +272,3 @@
   </script>
 </body>
 </html>
-
