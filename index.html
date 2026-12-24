@@ -1,274 +1,290 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guia Sensorial Acessível — Horta Comunitária José Euclides</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#244b2b">
+  <meta name="description" content="Catálogo acessível de plantas da Horta Comunitária José Euclides. Conheça cada planta por texto, áudio e vídeo.">
+  <title>Horta José Euclides | Catálogo acessível</title>
+  <link rel="icon" href="logo horta.png">
   <style>
-    :root {
-      --bg: #F9F7F2;
-      --surface: #FFFFFF;
-      --ink: #1B3010;
-      --accent: #466E1E;
-      --border: #D8DFCE;
-      --font-scale: 1;
-    }
-    body.high-contrast {
-      --bg: #000000;
-      --surface: #111111;
-      --ink: #FFEB3B;
-      --accent: #FFEB3B;
-      --border: #FFEB3B;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      font-size: calc(16px * var(--font-scale));
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.55;
-    }
-    .toolbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 10px 14px;
-      background: var(--surface);
-      border-bottom: 2px solid var(--border);
-    }
-    button, .btn {
-      background: var(--accent);
-      color: var(--bg);
-      border: 2px solid var(--accent);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    button.secondary, .btn.secondary {
-      background: transparent;
-      color: var(--ink);
-      border-color: var(--ink);
-    }
-    main {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 20px 16px 64px;
-    }
-    header.brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 20px;
-      padding: 14px;
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 16px;
-    }
-    header.brand img {
-      width: 72px;
-      height: 72px;
-      object-fit: contain;
-      border-radius: 12px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-    }
-    .card, .player-box {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-    }
-    .player-box { margin-bottom: 22px; }
-    video {
-      width: 100%;
-      max-height: 70vh;
-      border-radius: 12px;
-      background: #000;
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .status-msg {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      font-size: 0.92em;
-    }
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+    :root{--forest:#183d25;--green:#315f2c;--leaf:#6b8e32;--sage:#dce8c9;--cream:#fbf8ef;--sand:#eee4cf;--ink:#203326;--muted:#647064;--white:#fff;--line:#dfe5d7;--shadow:0 14px 40px #1b3a2010}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",Arial,sans-serif;line-height:1.65}button,input,select{font:inherit}button,a,select{touch-action:manipulation}a{color:inherit}.skip-link{position:absolute;left:12px;top:-60px;background:var(--forest);color:white;padding:12px 18px;border-radius:8px;z-index:20}.skip-link:focus{top:12px}.topbar{height:88px;padding:12px max(5vw,24px);display:flex;align-items:center;justify-content:space-between;background:#fffdf8;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brand img{width:60px;height:60px;object-fit:contain}.brand strong,.brand small{display:block}.brand strong{font-size:1.02rem;color:var(--forest)}.brand small{font-size:.72rem;color:var(--muted)}.access-toggle,.secondary-btn{border:1px solid #b7c6ac;background:transparent;color:var(--forest);padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer}.hero{min-height:390px;padding:65px max(8vw,28px);display:flex;align-items:center;justify-content:space-between;gap:30px;background:linear-gradient(110deg,#f4f0df 0%,#f9f7ed 58%,#e8edda 100%);overflow:hidden}.hero-copy{max-width:620px;position:relative;z-index:1}.eyebrow{font-size:.72rem;letter-spacing:.18em;font-weight:700;color:var(--leaf);margin:0 0 12px}.hero h1{font:700 clamp(2.5rem,5vw,4.25rem)/1.08 "Playfair Display",Georgia,serif;color:var(--forest);margin:0 0 18px}.hero h1 em{color:#668538}.hero-copy>p:not(.eyebrow){max-width:540px;color:#536153;font-size:1.02rem}.hero-link{display:inline-flex;gap:14px;align-items:center;margin-top:14px;padding:12px 20px;background:var(--forest);color:white;text-decoration:none;border-radius:999px;font-weight:700}.hero-art{width:280px;height:250px;position:relative;flex:none;margin-right:5vw}.sun{position:absolute;width:150px;height:150px;border-radius:50%;background:#e9d7a8;right:32px;top:5px}.soil{position:absolute;bottom:22px;left:12px;width:260px;height:65px;background:#6b512f;border-radius:50% 50% 24% 24%;box-shadow:inset 0 12px #8a6a3b}.leaf{position:absolute;z-index:1;background:linear-gradient(135deg,#8aa84c,#315f2c);width:70px;height:110px;border-radius:100% 0 100% 0;transform-origin:bottom center;bottom:72px;left:118px;box-shadow:inset 5px 0 #a4bd66}.leaf:after{content:"";position:absolute;width:2px;height:90%;background:#d5e0a2;left:50%;top:5%;transform:rotate(-24deg)}.leaf-one{transform:rotate(-35deg);left:80px;bottom:80px}.leaf-two{transform:rotate(32deg);left:145px;bottom:80px}.leaf-three{width:58px;height:90px;left:119px;bottom:110px;transform:rotate(0deg)}main{max-width:1180px;margin:auto;padding:58px 28px 70px}.access-panel{background:#eef3e7;border:1px solid #cbd8bf;border-radius:18px;padding:18px 22px;margin-bottom:35px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}.access-panel[hidden]{display:none}.access-panel p{margin:0;color:var(--muted);font-size:.85rem}.switch-label{display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:600}.switch-label input{width:19px;height:19px;accent-color:var(--green)}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:20px}.section-heading h2,.visit-banner h2{font:700 clamp(2rem,4vw,2.8rem)/1.15 "Playfair Display",Georgia,serif;color:var(--forest);margin:0 0 8px}.section-heading p:not(.eyebrow){color:var(--muted);margin:0}.plant-count{white-space:nowrap;color:var(--green);background:#e7eedb;padding:8px 14px;border-radius:999px;font-size:.84rem;font-weight:700}.search-row{display:flex;gap:14px;margin:30px 0 24px}.search-box{display:flex;align-items:center;gap:10px;background:white;border:1px solid var(--line);border-radius:12px;padding:0 15px;flex:1;min-height:52px;color:var(--leaf)}.search-box input{border:0;outline:0;width:100%;background:transparent;color:var(--ink);min-width:0}.filter-label{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:.85rem}.filter-label select{height:52px;padding:0 35px 0 14px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--ink)}.plant-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.plant-card{background:#fffefa;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:260px;transition:transform .2s,border-color .2s}.plant-card:hover{transform:translateY(-3px);border-color:#a9bd8c}.card-top{display:flex;align-items:center;justify-content:space-between}.plant-symbol{width:44px;height:44px;border-radius:14px;background:#edf3e3;color:var(--green);display:grid;place-items:center;font-size:1.8rem}.tag,.detail-category{font-size:.72rem;font-weight:700;color:var(--green);background:#edf3e3;padding:6px 10px;border-radius:999px}.plant-card h3{font:700 1.4rem "Playfair Display",Georgia,serif;color:var(--forest);margin:16px 0 0}.latin,.scientific{font-style:italic;color:#788276;font-size:.82rem;margin:2px 0 10px}.card-desc{font-size:.9rem;color:#5b685b;margin:5px 0 17px}.card-link{margin-top:auto;text-align:left;border:0;background:none;color:var(--green);font-weight:700;padding:8px 0;cursor:pointer}.card-link span{padding-left:8px}.card-link:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c18a27;outline-offset:3px}.empty-state{padding:30px;text-align:center;color:var(--muted)}.visit-banner{margin-top:65px;padding:28px 34px;border-radius:20px;background:#e9efdc;display:flex;align-items:center;gap:22px}.banner-icon{font-size:2.5rem;color:var(--leaf)}.visit-banner h2{font-size:1.65rem}.visit-banner p{margin:0;color:#596957}footer{padding:28px 5vw;background:var(--forest);color:#f5f4e9;display:flex;align-items:center;gap:16px;flex-wrap:wrap}footer img{width:58px;height:58px;object-fit:contain;background:#fff9;border-radius:50%}footer p{margin:0}footer small{margin-left:auto;max-width:350px;color:#d4dfcc;font-size:.75rem}dialog{border:0;border-radius:22px;padding:0;width:min(680px,calc(100% - 28px));max-height:90vh;box-shadow:0 24px 90px #0005;color:var(--ink)}dialog::backdrop{background:#102315b8;backdrop-filter:blur(3px)}.dialog-head{display:flex;align-items:center;justify-content:space-between;padding:20px 24px 0}.close-btn{border:0;background:#edf2e6;color:var(--forest);width:42px;height:42px;border-radius:50%;font-size:1.8rem;cursor:pointer}.detail-content{padding:5px 30px 30px;overflow:auto}.detail-content h2{font:700 2.5rem "Playfair Display",Georgia,serif;color:var(--forest);margin:0}.detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.primary-btn{border:0;background:var(--forest);color:white;padding:12px 18px;border-radius:999px;font-weight:700;cursor:pointer}.detail-block{border-top:1px solid var(--line);padding:16px 0}.detail-block h3{font-size:1rem;color:var(--green);margin:0 0 5px}.detail-block p{margin:0;color:#4d5d4f}.audio-note{font-size:.8rem;color:var(--muted)}.video-wrap{margin:18px 0}.video-wrap video{width:100%;border-radius:14px;background:#17251b}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.large-text{font-size:115%}.high-contrast{--cream:#fff;--ink:#000;--muted:#252525;--forest:#00210b;--green:#003c12;--line:#555}.high-contrast .plant-card,.high-contrast .search-box,.high-contrast .filter-label select{border:2px solid #111}.reduced-motion *, .reduced-motion *:before,.reduced-motion *:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+    @media(max-width:850px){.plant-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-art{margin-right:0;transform:scale(.85)}}@media(max-width:600px){.topbar{height:auto;min-height:78px;padding:10px 16px}.brand img{width:48px;height:48px}.brand small{max-width:190px;font-size:.65rem}.access-toggle{font-size:.8rem;padding:9px 11px}.hero{padding:48px 24px;min-height:350px}.hero-art{position:absolute;right:-90px;opacity:.22;transform:scale(1.1)}.hero-copy{max-width:100%}main{padding:42px 18px}.section-heading{align-items:start;flex-direction:column}.search-row{flex-direction:column}.filter-label{justify-content:space-between}.filter-label select{flex:1}.plant-grid{grid-template-columns:1fr}.plant-card{min-height:220px}.visit-banner{padding:23px;align-items:flex-start}footer small{margin-left:0;max-width:none}.detail-content{padding:5px 22px 25px}.detail-content h2{font-size:2rem}.access-panel{gap:14px}}
   </style>
 </head>
 <body>
-  <div class="toolbar" role="region" aria-label="Controles de acessibilidade">
-    <button type="button" id="toggleContrast">Alto Contraste</button>
-    <button type="button" class="secondary" id="fontPlus">A+</button>
-    <button type="button" class="secondary" id="fontMinus">A-</button>
-    <button type="button" class="secondary" id="speakPage">Ouvir Página</button>
-    <a class="btn secondary" href="./">Catálogo completo</a>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Horta Comunitária José Euclides, página inicial"><img src="logo horta.png" alt="Logomarca da Horta Comunitária José Euclides"><span><strong>Horta Comunitária</strong><small>José Euclides · Cultivando saberes e sustentabilidade</small></span></a>
+  <button class="access-toggle" id="accessToggle" aria-expanded="false" aria-controls="accessPanel">Acessibilidade <span aria-hidden="true">＋</span></button>
+</header>
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="hero-copy"><p class="eyebrow">CONHECER · CULTIVAR · COMPARTILHAR</p><h1 id="heroTitle">Cada planta tem<br><em>uma história</em> para contar.</h1><p>Toque em uma planta para conhecer sua voz, suas características e os cuidados que ela precisa. Este espaço foi pensado para que todas as pessoas possam explorar a horta.</p><a class="hero-link" href="#catalogo">Explorar o catálogo <span aria-hidden="true">↓</span></a></div>
+  <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="leaf leaf-one"></div><div class="leaf leaf-two"></div><div class="leaf leaf-three"></div><div class="soil"></div></div>
+</section>
+<main id="conteudo">
+  <section class="access-panel" id="accessPanel" hidden aria-label="Preferências de acessibilidade">
+    <div><strong>Leitura e visualização</strong><p>Personalize a experiência neste dispositivo.</p></div>
+    <label class="switch-label"><input type="checkbox" id="largeText"> Texto ampliado</label>
+    <label class="switch-label"><input type="checkbox" id="highContrast"> Alto contraste</label>
+    <label class="switch-label"><input type="checkbox" id="reducedMotion"> Reduzir animações</label>
+  </section>
+  <section class="catalog-section" id="catalogo" aria-labelledby="catalogTitle">
+    <div class="section-heading"><div><p class="eyebrow">NOSSA COLEÇÃO VIVA</p><h2 id="catalogTitle">Conheça as plantas</h2><p>Escolha uma planta. Você pode ler, ouvir a descrição ou assistir a um vídeo.</p></div><span class="plant-count" id="plantCount" aria-live="polite"></span></div>
+    <div class="search-row"><label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">Buscar planta</span><input id="search" type="search" placeholder="Buscar pelo nome da planta..." autocomplete="off"></label><label class="filter-label">Categoria <select id="category"><option value="">Todas</option><option>Aromática</option><option>Tempero</option><option>Hortaliça</option></select></label></div>
+    <div class="plant-grid" id="plantGrid" aria-live="polite"></div>
+    <p class="empty-state" id="emptyState" hidden>Nenhuma planta encontrada. Tente outro nome.</p>
+  </section>
+  <section class="visit-banner"><div class="banner-icon" aria-hidden="true">✿</div><div><h2>Uma horta feita por muitas mãos.</h2><p>Horta Comunitária do José Euclides — cultivando saberes, sustentabilidade e inclusão.</p></div></section>
+</main>
+<footer><img src="logo horta.png" alt="" aria-hidden="true"><p><strong>Horta Comunitária José Euclides</strong><br>Fortaleza · Ceará · Brasil</p><small>Informação educativa. A identificação e o uso de plantas devem ser confirmados com orientação adequada.</small></footer>
+<dialog id="plantDialog" aria-labelledby="detailTitle">
+  <div class="dialog-head"><span class="detail-category" id="detailCategory"></span><button class="close-btn" id="closeDialog" aria-label="Fechar detalhes">×</button></div>
+  <div class="detail-content"><p class="eyebrow">CONHEÇA DE PERTO</p><h2 id="detailTitle"></h2><p class="scientific" id="detailScientific"></p>
+    <div class="detail-actions"><button class="primary-btn" id="speakBtn"><span aria-hidden="true">▶</span> Ouvir descrição</button><button class="secondary-btn" id="stopBtn">Parar áudio</button></div>
+    <div class="video-wrap" id="videoWrap" hidden></div>
+    <section class="detail-block"><h3>Quem sou eu?</h3><p id="detailDescription"></p></section>
+    <section class="detail-block"><h3>Como cuidar de mim</h3><p id="detailCultivo"></p></section>
+    <section class="detail-block"><h3>Colheita e atenção</h3><p id="detailColheita"></p></section>
+    <p class="audio-note" id="audioStatus" role="status" aria-live="polite">O áudio utiliza a voz disponível no seu aparelho.</p>
   </div>
+</dialog>
 
-  <main>
-    <header class="brand">
-      <img src="./logo-horta.png" alt="Logo da Horta Comunitária José Euclides" onerror="this.style.display='none'" />
-      <div>
-        <h1 style="margin:0;font-size:1.45em;">Horta Comunitária José Euclides</h1>
-        <p style="margin:4px 0 0;">Cultivando Saberes e Sustentabilidade — Guia Sensorial Acessível</p>
-      </div>
-    </header>
+<script>
+window.PLANTAS = [
+  {
+    "id": "manjericao",
+    "nome": "Manjericão",
+    "nomeCientifico": "Ocimum basilicum",
+    "categoria": "Aromática",
+    "descricao": "Oi, eu sou o manjericão. Se você passar a mão em mim, vai sentir minhas folhas lisas, macias e bem cheirosas, com formato de conchinha e um perfume doce que lembra tempero de pizza. Sou muito usado em molhos, saladas e chás.",
+    "cultivo": "Sol direto por algumas horas; regue quando a superfície do solo começar a secar.",
+    "colheita": "Use minhas folhas frescas em pequenas quantidades. Evite retirar muitas folhas de uma só vez.",
+    "videoUrl": "mangericão.mp4"
+  },
+  {
+    "id": "pimentão",
+    "nome": "pimentão",
+    "nomeCientifico": "Capsicum annuum",
+    "categoria": "Aromática",
+    "descricao": "Oi, eu sou o pimentão. Minhas folhas são lisas e verdes, mas meu maior destaque é o fruto: grande, firme, bem brilhante e oco por dentro. Quando você passa os dedos, sente uma casca lisinha e levemente fria. Meu cheiro é suave e adocicado — nada picante! Posso ser verde, amarelo ou vermelho conforme vou amadurecendo.",
+    "cultivo": "Gosto de bastante sol (pelo menos 6 horas por dia) e terra fofa, rica em matéria orgânica. Mantenha o solo sempre úmido, mas nunca encharcado, regando na base no início da manhã ou fim da tarde. Quando os frutos ficam pesados, um tutor ajuda meus galhos a não tombarem.",
+    "colheita": "Pode me colher verde, quando o fruto já estiver bem firme e brilhante, ou esperar mais algumas semanas para eu ficar amarelo ou vermelho (quando fico mais doce). Use uma tesoura limpa para cortar o cabinho sem puxar o galho.",
+    "videoUrl": "pimentão.mp4"
+  },
+  {
+    "id": "cebolinha",
+    "nome": "Cebolinha",
+    "nomeCientifico": "Allium fistulosum",
+    "categoria": "Tempero",
+    "descricao": "Olá, eu sou a cebolinha. Pelo tato é fácil me achar: eu cresço em fios compridos, fininhos e ocos por dentro, igual a um canudinho macio. Meu sabor é suave e combina com feijão, sopas, ovos e saladas.",
+    "cultivo": "Sol ou meia-sombra bem iluminada; mantenha o solo levemente úmido.",
+    "colheita": "Corte as folhas alguns centímetros acima da base para que eu possa rebrotar.",
+    "videoUrl": "cebolinha.mp4"
+  },
+  {
+    "id": "coentro",
+    "nome": "Coentro",
+    "nomeCientifico": "Coriandrum sativum",
+    "categoria": "Tempero",
+    "descricao": "Oi, eu sou o coentro. Minhas folhas são bem fininhas, recortadas e super delicadas, parecem rendinhas. Se você encostar de leve e esfregar, vai sentir o cheirinho clássico da comida nordestina.",
+    "cultivo": "Prefiro sol ameno e regas regulares. O calor intenso pode acelerar a floração.",
+    "colheita": "Colha as folhas externas e preserve parte da planta para continuar crescendo.",
+    "videoUrl": "coentro.mp4"
+  },
+  {
+    "id": "alface",
+    "nome": "Alface",
+    "nomeCientifico": "Lactuca sativa",
+    "categoria": "Hortaliça",
+    "descricao": "Sou a alface. Minhas folhas podem ser verdes ou arroxeadas, lisas ou crespas. Sou muito usada em saladas e sanduíches. Gosto de clima ameno e de água na medida certa.",
+    "cultivo": "Prefiro sol da manhã ou meia-sombra em locais quentes; solo fértil e úmido.",
+    "colheita": "Colha as folhas externas ou a cabeça quando estiver desenvolvida.",
+    "videoUrl": "alface.mp4"
+  },
+  {
+    "id": "arruda",
+    "nome": "Arruda",
+    "nomeCientifico": "Ruta graveolens",
+    "categoria": "Aromática",
+    "descricao": "Oi, eu sou a arruda. Minhas folhinhas são pequenininhas, cheias de recortes e parecem pequenas mãos abertas, meio acinzentadas e com aroma forte. Sou uma planta ornamental e tradicional, mas meu contato pode irritar a pele e causar reação com a luz do sol. Não sou indicada para consumo ou uso medicinal caseiro.",
+    "cultivo": "Gosto de sol e solo bem drenado. Tolero períodos curtos de seca depois de estabelecida.",
+    "colheita": "Observe sem tocar. Gestantes e pessoas sensíveis devem evitar o manuseio. Não ingira.",
+    "videoUrl": "arruda.mp4"
+  },
+  {
+    "id": "alecrim",
+    "nome": "Alecrim",
+    "nomeCientifico": "Salvia rosmarinus",
+    "categoria": "Aromática",
+    "descricao": "Sou o alecrim. Tenho folhas finas, parecidas com pequenas agulhas, e perfume intenso. Sou usado como tempero em batatas, legumes e assados. Gosto de bastante sol e não gosto de ficar com as raízes encharcadas.",
+    "cultivo": "Sol direto e solo muito bem drenado. Regue com moderação.",
+    "colheita": "Pode pequenos ramos para estimular novos brotos, sem retirar grande parte da planta.",
+    "videoUrl": "alecrim.mp4"
+  },
+  {
+    "id": "hortela",
+    "nome": "Hortelã",
+    "nomeCientifico": "Mentha sp.",
+    "categoria": "Aromática",
+    "descricao": "Sou a hortelã. Minhas folhas são verdes, macias e muito perfumadas. Meu aroma refrescante aparece em sucos, saladas e preparações culinárias. Espalho meus ramos com facilidade.",
+    "cultivo": "Gosto de meia-sombra ou sol ameno e solo úmido. Cresço bem com regas frequentes.",
+    "colheita": "Pode meus ramos para controlar o crescimento e estimular folhas novas.",
+    "videoUrl": "hortelã.mp4"
+  },
+  {
+    "id": "menta",
+    "nome": "Menta",
+    "nomeCientifico": "Mentha spicata",
+    "categoria": "Aromática",
+    "descricao": "Oi, eu sou a menta. Sou prima da hortelã, mas tenho o caule mais escurinho e folhas com aroma ainda mais forte. Ao me tocar e cheirar, você vai sentir um perfume que refresca até o nariz.",
+    "cultivo": "Prefiro boa luminosidade, sol ameno e solo úmido, sem encharcamento.",
+    "colheita": "Colha ramos aos poucos e mantenha a planta podada.",
+    "videoUrl": "menta.mp4"
+  },
+  {
+    "id": "boldo",
+    "nome": "Boldo",
+    "nomeCientifico": "Plectranthus barbatus",
+    "categoria": "Aromática",
+    "descricao": "Sou conhecido como boldo. Tenho folhas grandes, aveludadas e aroma característico. Existem várias plantas chamadas popularmente de boldo, que não são iguais. Esta identificação deve ser confirmada antes de qualquer uso.",
+    "cultivo": "Gosto de luminosidade abundante e solo drenado. Evite encharcar.",
+    "colheita": "Sou apresentado aqui para reconhecimento. Não faça chás ou tratamentos sem orientação profissional.",
+    "videoUrl": ""
+  },
+  {
+    "id": "capim-santo",
+    "nome": "Capim-santo",
+    "nomeCientifico": "Cymbopogon citratus",
+    "categoria": "Aromática",
+    "descricao": "Sou o capim-santo, também chamado capim-limão. Formo touceiras com folhas longas e estreitas e libero um aroma cítrico quando minhas folhas são amassadas. Sou conhecido na culinária e em preparações tradicionais.",
+    "cultivo": "Gosto de sol, calor e regas regulares enquanto estou crescendo.",
+    "colheita": "Manuseie minhas folhas com cuidado: as bordas podem ser cortantes.",
+    "videoUrl": ""
+  },
+  {
+    "id": "erva-cidreira",
+    "nome": "Erva-cidreira",
+    "nomeCientifico": "Melissa officinalis",
+    "categoria": "Aromática",
+    "descricao": "Sou a erva-cidreira verdadeira, também chamada melissa. Tenho folhas verdes, levemente enrugadas, e cheiro suave que lembra limão. Não sou a mesma planta que o capim-santo.",
+    "cultivo": "Prefiro meia-sombra ou sol da manhã e solo úmido, bem drenado.",
+    "colheita": "Colha algumas folhas sem retirar toda a folhagem. Confirme a identificação antes de qualquer uso.",
+    "videoUrl": ""
+  },
+  {
+    "id": "alfavaca",
+    "nome": "Alfavaca",
+    "nomeCientifico": "Ocimum gratissimum",
+    "categoria": "Aromática",
+    "descricao": "Sou a alfavaca. Tenho folhas aromáticas e posso apresentar porte maior que o manjericão comum. Sou usada como planta condimentar em diferentes tradições culinárias.",
+    "cultivo": "Gosto de calor, boa luminosidade e regas regulares, sem encharcar.",
+    "colheita": "Pode as pontas dos ramos para estimular uma planta mais cheia.",
+    "videoUrl": ""
+  }
+];
 
-    <section id="featured" class="player-box" aria-live="polite"></section>
-
-    <h2 style="margin-top:0;">Plantas com vídeo disponível</h2>
-    <section id="catalog" class="grid"></section>
-  </main>
-
-  <script>
-    const PLANTAS = [
-      {
-        id: "arruda",
-        nome: "Arruda",
-        candidates: [
-          "./videos/arruda.mp4",
-          "./vídeos/Arruda.mp4",
-          "./videos/video_1.mp4"
-        ],
-        descricao: "Oi, eu sou a Arruda. Sinta minhas folhinhas: elas são pequenininhas, cheias de recortes e parecem pequenas mãos abertas, meio acinzentadas."
-      },
-      {
-        id: "cebolinha",
-        nome: "Cebolinha",
-        candidates: [
-          "./videos/cebolinha.mp4",
-          "./vídeos/cebolinha.mp4",
-          "./videos/video_2.mp4"
-        ],
-        descricao: "Olá, eu sou a cebolinha. Pelo tato é fácil me achar: cresço em fios compridos, fininhos e ocos por dentro, como um canudinho macio."
-      },
-      {
-        id: "coentro",
-        nome: "Coentro",
-        candidates: [
-          "./videos/coentro.mp4",
-          "./vídeos/coentro.mp4",
-          "./videos/video_3.mp4"
-        ],
-        descricao: "Oi, eu sou o Coentro. Minhas folhas são bem fininhas, recortadas e super delicadas, parecendo rendinhas."
-      },
-      {
-        id: "manjericao",
-        nome: "Manjericão",
-        candidates: [
-          "./videos/manjericao.mp4",
-          "./vídeos/mangericão.mp4",
-          "./videos/video_4.mp4"
-        ],
-        descricao: "Oi, eu sou o manjericão. Se você passar a mão em mim, vai sentir minhas folhas lisas, macias e bem cheirosas."
-      },
-      {
-        id: "menta",
-        nome: "Menta",
-        candidates: [
-          "./videos/menta.mp4",
-          "./vídeos/menta.mp4",
-          "./videos/video_5.mp4"
-        ],
-        descricao: "Oi, eu sou a menta. Sou prima da hortelã, mas tenho o caule mais escurinho e as folhas bem mais fortes e refrescantes."
-      }
-    ];
-
-    function falar(texto) {
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(texto);
-      utter.lang = "pt-BR";
-      window.speechSynthesis.speak(utter);
+(() => {
+  const $ = s => document.querySelector(s);
+  const grid = $("#plantGrid"), dialog = $("#plantDialog");
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const cards = (items) => {
+    grid.innerHTML = items.map(p => `<article class="plant-card"><div class="card-top"><span class="plant-symbol" aria-hidden="true">${symbol(p.categoria)}</span><span class="tag">${esc(p.categoria)}</span></div><h3>${esc(p.nome)}</h3><p class="latin">${esc(p.nomeCientifico)}</p><p class="card-desc">${esc(p.descricao.slice(0, 112))}${p.descricao.length > 112 ? "…" : ""}</p><button class="card-link" data-plant="${esc(p.id)}" aria-label="Conhecer ${esc(p.nome)}">Conhecer esta planta <span aria-hidden="true">→</span></button></article>`).join("");
+    $("#plantCount").textContent = `${items.length} ${items.length === 1 ? "planta" : "plantas"}`;
+    $("#emptyState").hidden = items.length !== 0;
+  };
+  function symbol(cat) { return cat === "Hortaliça" ? "❋" : cat === "Tempero" ? "✳" : "❧"; }
+  function filter() {
+    const q = $("#search").value.trim().toLocaleLowerCase("pt-BR"), c = $("#category").value;
+    cards(PLANTAS.filter(p => (!c || p.categoria === c) && (`${p.nome} ${p.nomeCientifico}`.toLocaleLowerCase("pt-BR").includes(q))));
+  }
+  function stopMedia() {
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    const v = $("#videoWrap video");
+    if (v) {
+      v.pause();
+      v.currentTime = 0;
     }
-
-    function copiarLink(id) {
-      const url = `${window.location.origin}${window.location.pathname}?planta=${id}`;
-      navigator.clipboard?.writeText(url);
-      falar("Link copiado para a tag NFC.");
+  }
+  function speak(p) {
+    if (!("speechSynthesis" in window)) {
+      $("#audioStatus").textContent = "Seu navegador não oferece leitura de voz. Use um leitor de tela para ouvir o conteúdo.";
+      return;
     }
-
-    function configurarPlayer(planta) {
-      const video = document.getElementById("plantaVideo");
-      const status = document.getElementById("videoStatus");
-      let idx = 0;
-
-      const tentarProximo = () => {
-        if (idx >= planta.candidates.length) {
-          status.textContent = "Não foi possível carregar o vídeo. Confira se o arquivo existe no repositório e se o GitHub Pages está ativo.";
-          return;
-        }
-        const caminho = planta.candidates[idx++];
-        status.textContent = `A carregar vídeo: ${caminho}`;
-        video.src = encodeURI(caminho);
-        video.load();
-      };
-
-      video.addEventListener("error", tentarProximo);
-      video.addEventListener("loadedmetadata", () => {
-        status.textContent = `Vídeo pronto: ${decodeURIComponent(new URL(video.currentSrc).pathname)}`;
-      });
-
-      tentarProximo();
+    stopMedia();
+    const text = `Olá! Eu sou ${p.nome}, também conhecida pelo nome científico ${p.nomeCientifico}. ${p.descricao} Como cuidar de mim: ${p.cultivo} Colheita e atenção: ${p.colheita}`;
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "pt-BR";
+    u.rate = 0.92;
+    u.onstart = () => $("#audioStatus").textContent = "Reproduzindo a descrição. Você pode parar a qualquer momento.";
+    u.onend = () => $("#audioStatus").textContent = "Descrição concluída.";
+    u.onerror = () => $("#audioStatus").textContent = "Não foi possível reproduzir o áudio neste aparelho.";
+    speechSynthesis.speak(u);
+  }
+  function openPlant(id) {
+    const p = PLANTAS.find(x => x.id === id);
+    if (!p) return;
+    $("#detailTitle").textContent = p.nome;
+    $("#detailScientific").textContent = p.nomeCientifico;
+    $("#detailCategory").textContent = p.categoria;
+    $("#detailDescription").textContent = p.descricao;
+    $("#detailCultivo").textContent = p.cultivo;
+    $("#detailColheita").textContent = p.colheita;
+    const vw = $("#videoWrap");
+    vw.innerHTML = "";
+    if (p.videoUrl) {
+      const v = document.createElement("video");
+      v.controls = true;
+      v.preload = "metadata";
+      v.playsInline = true;
+      v.src = encodeURI(p.videoUrl);
+      v.setAttribute("aria-label", `Vídeo sobre ${p.nome}`);
+      vw.append(v);
+      vw.hidden = false;
+    } else {
+      vw.hidden = true;
     }
-
-    function render() {
-      const params = new URLSearchParams(window.location.search);
-      const selecionada = PLANTAS.find(p => p.id === params.get("planta")) || PLANTAS[0];
-      const urlNFC = `${window.location.origin}${window.location.pathname}?planta=${selecionada.id}`;
-
-      const featured = document.getElementById("featured");
-      featured.innerHTML = `
-        <h2 style="margin-top:0;">${selecionada.nome}</h2>
-        <video id="plantaVideo" controls playsinline preload="metadata"></video>
-        <div id="videoStatus" class="status-msg" role="status">A preparar reprodutor...</div>
-        <p>${selecionada.descricao}</p>
-        <p style="font-size:0.9em;word-break:break-all;"><strong>Link NFC:</strong> ${urlNFC}</p>
-        <div class="actions">
-          <button type="button" id="btnOuvir">Ouvir descrição</button>
-          <button type="button" class="secondary" id="btnCopiar">Copiar Link NFC</button>
-        </div>
-      `;
-
-      document.getElementById("btnOuvir").onclick = () => falar(`${selecionada.nome}. ${selecionada.descricao}`);
-      document.getElementById("btnCopiar").onclick = () => copiarLink(selecionada.id);
-
-      document.getElementById("catalog").innerHTML = PLANTAS.map(p => `
-        <article class="card">
-          <h3 style="margin-top:0;">${p.nome}</h3>
-          <p>${p.descricao}</p>
-          <div class="actions">
-            <a class="btn" href="?planta=${p.id}">Abrir vídeo</a>
-          </div>
-        </article>
-      `).join("");
-
-      configurarPlayer(selecionada);
+    $("#speakBtn").onclick = () => speak(p);
+    $("#stopBtn").onclick = () => {
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+      $("#audioStatus").textContent = "Áudio parado.";
+    };
+    $("#audioStatus").textContent = "O áudio utiliza a voz disponível no seu aparelho.";
+    dialog.showModal();
+    $("#closeDialog").focus();
+  }
+  grid.addEventListener("click", e => {
+    const b = e.target.closest("[data-plant]");
+    if (b) openPlant(b.dataset.plant);
+  });
+  $("#search").addEventListener("input", filter);
+  $("#category").addEventListener("change", filter);
+  $("#closeDialog").addEventListener("click", () => {
+    stopMedia();
+    dialog.close();
+  });
+  dialog.addEventListener("click", e => {
+    if (e.target === dialog) {
+      stopMedia();
+      dialog.close();
     }
-
-    let scale = 1;
-    document.getElementById("toggleContrast").onclick = () => document.body.classList.toggle("high-contrast");
-    document.getElementById("fontPlus").onclick = () => { scale = Math.min(1.4, scale + 0.1); document.documentElement.style.setProperty("--font-scale", scale); };
-    document.getElementById("fontMinus").onclick = () => { scale = Math.max(0.9, scale - 0.1); document.documentElement.style.setProperty("--font-scale", scale); };
-    document.getElementById("speakPage").onclick = () => falar("Guia Sensorial Acessível da Horta Comunitária José Euclides. Escolha uma planta para ouvir a autodescrição e assistir ao vídeo.");
-
-    render();
-  </script>
+  });
+  dialog.addEventListener("cancel", stopMedia);
+  $("#accessToggle").addEventListener("click", () => {
+    const panel = $("#accessPanel"), show = panel.hidden;
+    panel.hidden = !show;
+    $("#accessToggle").setAttribute("aria-expanded", String(show));
+  });
+  $("#largeText").addEventListener("change", e => document.body.classList.toggle("large-text", e.target.checked));
+  $("#highContrast").addEventListener("change", e => document.body.classList.toggle("high-contrast", e.target.checked));
+  $("#reducedMotion").addEventListener("change", e => document.body.classList.toggle("reduced-motion", e.target.checked));
+  cards(PLANTAS);
+  const params = new URLSearchParams(location.search), id = params.get("planta") || location.hash.replace("#", "");
+  if (id) openPlant(id);
+})();
+</script>
 </body>
 </html>
+```[cite: 1]
