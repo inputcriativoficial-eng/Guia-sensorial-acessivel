@@ -1,1 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia Sensorial Acessível — Horta Comunitária José Euclides</title>
+  <style>
+    :root {
+      --bg: #F9F7F2;
+      --surface: #FFFFFF;
+      --ink: #1B3010;
+      --accent: #466E1E;
+      --border: #D8DFCE;
+      --font-scale: 1;
+    }
+    body.high-contrast {
+      --bg: #000000;
+      --surface: #111111;
+      --ink: #FFEB3B;
+      --accent: #FFEB3B;
+      --border: #FFEB3B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-size: calc(16px * var(--font-scale));
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+    }
+    button, .btn {
+      background: var(--accent);
+      color: var(--bg);
+      border: 2px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    button.secondary, .btn.secondary {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+    header.brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding: 14px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+    }
+    header.brand img {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .player-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+    video {
+      width: 100%;
+      max-height: 70vh;
+      border-radius: 12px;
+      background: #000;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar" role="region" aria-label="Controles de acessibilidade">
+    <button type="button" id="toggleContrast">Alto Contraste</button>
+    <button type="button" class="secondary" id="fontPlus">A+</button>
+    <button type="button" class="secondary" id="fontMinus">A-</button>
+    <button type="button" class="secondary" id="speakPage">Ouvir Página</button>
+    <a class="btn secondary" href="./">Catálogo completo</a>
+  </div>
+
+  <main>
+    <header class="brand">
+      <img src="./logo-horta.png" alt="Logo da Horta Comunitária José Euclides" onerror="this.style.display='none'" />
+      <div>
+        <h1 style="margin:0;font-size:1.45em;">Horta Comunitária José Euclides</h1>
+        <p style="margin:4px 0 0;">Cultivando Saberes e Sustentabilidade — Guia Sensorial Acessível</p>
+      </div>
+    </header>
+
+    <section id="featured" class="player-box" aria-live="polite"></section>
+
+    <h2 style="margin-top:0;">Plantas com vídeo disponível</h2>
+    <section id="catalog" class="grid"></section>
+  </main>
+
+  <script>
+    const PLANTAS = [
+      {
+        id: "arruda",
+        nome: "Arruda",
+        video: "./vídeos/Arruda.mp4",
+        fallbackVideo: "./videos/video_1.mp4",
+        descricao: "Oi, eu sou a Arruda. Sinta minhas folhinhas: elas são pequenininhas, cheias de recortes e parecem pequenas mãos abertas, meio acinzentadas."
+      },
+      {
+        id: "cebolinha",
+        nome: "Cebolinha",
+        video: "./vídeos/cebolinha.mp4",
+        fallbackVideo: "./videos/video_2.mp4",
+        descricao: "Olá, eu sou a cebolinha. Pelo tato é fácil me achar: cresço em fios compridos, fininhos e ocos por dentro, como um canudinho macio."
+      },
+      {
+        id: "coentro",
+        nome: "Coentro",
+        video: "./vídeos/coentro.mp4",
+        fallbackVideo: "./videos/video_3.mp4",
+        descricao: "Oi, eu sou o Coentro. Minhas folhas são bem fininhas, recortadas e super delicadas, parecendo rendinhas."
+      },
+      {
+        id: "manjericao",
+        nome: "Manjericão",
+        video: "./vídeos/mangericão.mp4",
+        fallbackVideo: "./videos/video_4.mp4",
+        descricao: "Oi, eu sou o manjericão. Se você passar a mão em mim, vai sentir minhas folhas lisas, macias e bem cheirosas."
+      },
+      {
+        id: "menta",
+        nome: "Menta",
+        video: "./vídeos/menta.mp4",
+        fallbackVideo: "./videos/video_5.mp4",
+        descricao: "Oi, eu sou a menta. Sou prima da hortelã, mas tenho o caule mais escurinho e as folhas bem mais fortes e refrescantes."
+      }
+    ];
+
+    function falar(texto) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(texto);
+      utter.lang = "pt-BR";
+      window.speechSynthesis.speak(utter);
+    }
+
+    function copiarLink(id) {
+      const url = `${window.location.origin}${window.location.pathname}?planta=${id}`;
+      navigator.clipboard?.writeText(url);
+      falar("Link copiado para a tag NFC.");
+    }
+
+    function render() {
+      const params = new URLSearchParams(window.location.search);
+      const selecionada = PLANTAS.find(p => p.id === params.get("planta")) || PLANTAS[0];
+      const urlNFC = `${window.location.origin}${window.location.pathname}?planta=${selecionada.id}`;
+
+      document.getElementById("featured").innerHTML = `
+        <h2 style="margin-top:0;">${selecionada.nome}</h2>
+        <video controls playsinline preload="metadata" src="${encodeURI(selecionada.video)}" onerror="if(this.src!==this.dataset.fb){this.src=this.dataset.fb}" data-fb="${selecionada.fallbackVideo}"></video>
+        <p>${selecionada.descricao}</p>
+        <p style="font-size:0.9em;word-break:break-all;"><strong>Link NFC:</strong> ${urlNFC}</p>
+        <div class="actions">
+          <button type="button" onclick="falar(${JSON.stringify(selecionada.nome + '. ' + selecionada.descricao)})">Ouvir descrição</button>
+          <button type="button" class="secondary" onclick="copiarLink('${selecionada.id}')">Copiar Link NFC</button>
+        </div>
+      `;
+
+      document.getElementById("catalog").innerHTML = PLANTAS.map(p => `
+        <article class="card">
+          <h3 style="margin-top:0;">${p.nome}</h3>
+          <p>${p.descricao}</p>
+          <div class="actions">
+            <a class="btn" href="?planta=${p.id}">Abrir vídeo</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    let scale = 1;
+    document.getElementById("toggleContrast").onclick = () => document.body.classList.toggle("high-contrast");
+    document.getElementById("fontPlus").onclick = () => { scale = Math.min(1.4, scale + 0.1); document.documentElement.style.setProperty("--font-scale", scale); };
+    document.getElementById("fontMinus").onclick = () => { scale = Math.max(0.9, scale - 0.1); document.documentElement.style.setProperty("--font-scale", scale); };
+    document.getElementById("speakPage").onclick = () => falar("Guia Sensorial Acessível da Horta Comunitária José Euclides. Escolha uma planta para ouvir a autodescrição e assistir ao vídeo.");
+
+    render();
+  </script>
+</body>
+</html>
 
